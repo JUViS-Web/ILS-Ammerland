@@ -1,0 +1,10 @@
+{
+  "name":"ILS Ammerland",
+  "short_name":"ILS Ammerland",
+  "description":"Realistische Leitstellensimulation",
+  "start_url":"./",
+  "display":"standalone",
+  "background_color":"#e7e8e9",
+  "theme_color":"#34383c",
+  "icons":[]
+}
