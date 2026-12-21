@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7e8e9">
+  <meta name="description" content="ILS Ammerland – realistische Leitstellensimulation">
+  <title>ILS Ammerland</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">ILS</div><div><strong>ILS AMMERLAND</strong><small>LEITSTELLENSIMULATION</small></div></div>
+      <div class="top-status"><span class="status-dot"></span><span> SYSTEMBEREIT</span><time id="clock">--:--:--</time></div>
+    </header>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <button class="nav-item active" data-view="workspace">Arbeitsplatz</button>
+      <button class="nav-item" data-view="incidents">Einsätze</button>
+      <button class="nav-item" data-view="phone">Telefon</button>
+      <button class="nav-item" data-view="radio">Funk</button>
+      <button class="nav-item" data-view="vehicles">Fahrzeuge</button>
+      <button class="nav-item" data-view="stations">Wachen</button>
+      <button class="nav-item" data-view="map">Karte</button>
+      <button class="nav-item" data-view="archive">Archiv</button>
+      <button class="nav-item" data-view="settings">Einstellungen</button>
+    </nav>
+    <main id="app-main" class="main-content">
+      <section class="view-heading"><div><p class="eyebrow">DISPOSITION</p><h1>Leitstellenarbeitsplatz</h1></div><div class="shift-chip">SIMULATION · BEREIT</div></section>
+      <section class="workspace-grid">
+        <article class="panel incidents-panel"><header class="panel-heading"><h2>Aktuelle Einsätze</h2><span class="count" id="incident-count">0</span></header><div id="incident-list" class="empty-state">Derzeit liegen keine Einsätze vor.</div></article>
+        <article class="panel vehicles-panel"><header class="panel-heading"><h2>Fahrzeugübersicht</h2><span class="subtle">STATUS</span></header><div id="vehicle-list" class="empty-state">Noch keine Fahrzeuge hinterlegt.</div></article>
+        <article class="panel map-panel"><header class="panel-heading"><h2>Kartenübersicht</h2><span class="subtle">LANDKREIS AMMERLAND</span></header><div class="map-placeholder"><div class="map-grid"></div><div class="map-label">Kartenmodul wird eingerichtet</div></div></article>
+        <article class="panel phone-panel"><header class="panel-heading"><h2>Telefon</h2><span class="subtle">112</span></header><div class="empty-state">Keine eingehenden Notrufe.</div></article>
+        <article class="panel radio-panel"><header class="panel-heading"><h2>Funk / Meldungen</h2><span class="subtle">DIGITALFUNK</span></header><div class="empty-state">Keine neuen Funkmeldungen.</div></article>
+      </section>
+    </main>
+    <footer class="footer"><span>ILS AMMERLAND</span><span>Eigenständige Simulation · Kein reales Notrufsystem</span></footer>
+  </div>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
