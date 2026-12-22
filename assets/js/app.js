@@ -208,6 +208,18 @@ async function initializeStationMap() {
     }
     progress.textContent=`Standorte werden geladen: ${i+1} von ${stations.length} geprüft · ${located} auf der Karte`;
   }
+  for(const incident of incidents.filter(item=>item.state==="active")){
+    try{
+      const query=encodeURIComponent(`${incident.address}, Landkreis Ammerland, Niedersachsen, Deutschland`);
+      const response=await fetch(`https://photon.komoot.io/api/?q=${query}&limit=1&lat=53.25&lon=8.0`);
+      if(!response.ok) continue;
+      const result=await response.json();const feature=result.features?.[0];if(!feature)continue;
+      const point=feature.geometry.coordinates;
+      const icon=L.divIcon({className:"incident-map-icon",html:"<span></span>",iconSize:[18,18],iconAnchor:[9,9]});
+      const marker=L.marker([point[1],point[0]],{icon}).bindPopup(`<div class="map-popup"><strong>${esc(incident.number)} · ${esc(incident.keyword)}</strong><span>${incidentPriorityLabel(incident.priority)}</span><p>${esc(incident.address)}</p><b>${esc(incident.type)}</b></div>`).addTo(stationMap);
+      stationMapMarkers.push({marker,municipality:"Einsatz",station:null});
+    }catch(error){/* Einsatzort bleibt in der Einsatzliste sichtbar. */}
+  }
   const bounds=stationMapMarkers.map(item=>item.marker.getLatLng());
   if(bounds.length>1) stationMap.fitBounds(L.latLngBounds(bounds).pad(0.12));
   else if(bounds.length===1) stationMap.setView(bounds[0],13);
