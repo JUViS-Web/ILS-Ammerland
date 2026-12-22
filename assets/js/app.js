@@ -220,7 +220,8 @@ function showView(view) {
   currentView=views[view]?view:"workspace";
   const config=views[currentView];
   main.innerHTML=`<section class="view-heading"><div><p class="eyebrow">${config.eyebrow}</p><h1>${config.title}</h1></div><div class="shift-chip"><span class="status-dot"></span> SIMULATION · BEREIT</div></section>${currentView==="workspace"?renderWorkspace():currentView==="vehicles"?renderVehicles():currentView==="stations"?renderStations():currentView==="map"?renderMap():renderModule(currentView)}`;
-  if(currentView==="map") initializeStationMap();\n  navButtons.forEach(button=>{const active=button.dataset.view===currentView;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");});
+  if(currentView==="map") initializeStationMap();
+  navButtons.forEach(button=>{const active=button.dataset.view===currentView;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");});
 }
 main.addEventListener("change",event=>{
   const target=event.target;
