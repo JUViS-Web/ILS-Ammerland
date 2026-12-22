@@ -28,7 +28,7 @@ const views = {
   settings:{title:"Einstellungen",eyebrow:"SYSTEM"}
 };
 const descriptions = {
-  incidents:["Laufende Einsätze","Einsätze, Prioritäten und Bearbeitungsstände werden hier zusammengeführt."],
+  incidents:["Laufende Einsätze","Einsatzstellen anlegen, verwalten und auf der Lagekarte darstellen."],
   phone:["Anrufannahme","Die simulierte Notruf- und Telefonanlage mit Warteschlange und Gesprächsführung folgt."],
   radio:["Funkbetrieb","Funkgruppen, Sprechwünsche, Statusmeldungen und Rückmeldungen werden hier gebündelt."],
   map:["Lagekarte","Die Karte wird Wachen, Einsatzorte, Fahrzeuge und Lageinformationen darstellen."],
@@ -43,6 +43,9 @@ let vehicleFilters = { search: "", municipality: "Alle", station: "Alle" };
 let stationMap = null;
 let stationMapMarkers = [];
 const GEO_CACHE_KEY = "ils-ammerland-geocode-cache-v1";
+const INCIDENT_KEY = "ils-ammerland-incidents-v1";
+let incidents = [];
+try { const saved=JSON.parse(localStorage.getItem(INCIDENT_KEY)||"[]"); if(Array.isArray(saved)) incidents=saved; } catch {}
 
 try {
   const saved = JSON.parse(localStorage.getItem(STATUS_KEY) || "{}");
@@ -69,6 +72,14 @@ function statusSelect(vehicle) {
 function vehicleRows(list) {
   if (!list.length) return empty("Keine Fahrzeuge hinterlegt","Für diese Wache liegen derzeit keine Fahrzeugdatensätze vor.");
   return `<div class="table-wrap"><table class="data-table"><thead><tr><th>Funkrufname</th><th>Fahrzeug / Gerät</th><th>Art</th><th>Simulationsstatus</th></tr></thead><tbody>${list.map(v=>`<tr><td class="primary-cell">${esc(v.callsign || "—")}</td><td>${esc(v.type)}${v.notes?`<small class="table-note">${esc(v.notes)}</small>`:""}</td><td>${esc(v.assetType==="vehicle"?"Fahrzeug":v.assetType==="boat"?"Boot":v.assetType==="container"?"Abrollbehälter":"Anhänger")}</td><td>${statusSelect(v)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function persistIncidents(){localStorage.setItem(INCIDENT_KEY,JSON.stringify(incidents));}
+function incidentPriorityLabel(value){return value==="1"?"Priorität 1":value==="2"?"Priorität 2":"Priorität 3";}
+function renderIncidents(){
+  const active=incidents.filter(i=>i.state==="active");
+  const closed=incidents.filter(i=>i.state==="closed");
+  const rows=active.map(i=>`<article class="incident-card"><div class="incident-card-main"><div class="incident-card-top"><strong>${esc(i.number)} · ${esc(i.keyword)}</strong><span class="incident-priority priority-${esc(i.priority)}">${incidentPriorityLabel(i.priority)}</span></div><p>${esc(i.address)}</p>${i.notes?`<small>${esc(i.notes)}</small>`:""}<span class="incident-meta">${esc(i.createdAt)} · ${esc(i.type)}</span></div><div class="incident-actions"><button class="secondary-button" data-action="close-incident" data-id="${esc(i.id)}">Abschließen</button><button class="text-button danger-text" data-action="delete-incident" data-id="${esc(i.id)}">Löschen</button></div></article>`).join("");
+  return `<section class="management-layout"><div class="section-toolbar"><div><h2>Einsatzstellen verwalten</h2><p>${active.length} laufende Einsätze · ${closed.length} abgeschlossene Einsätze</p></div></div><form id="incident-form" class="incident-form"><div class="incident-form-grid"><label>Stichwort<input name="keyword" required maxlength="80" placeholder="z. B. Gebäudebrand"></label><label>Einsatzort / Adresse<input name="address" required maxlength="180" placeholder="Straße, Hausnummer, Ort"></label><label>Einsatzart<select name="type"><option>Brandeinsatz</option><option>Hilfeleistung</option><option>Technische Hilfeleistung</option><option>Sonstiger Einsatz</option></select></label><label>Priorität<select name="priority"><option value="1">Priorität 1 – dringend</option><option value="2" selected>Priorität 2 – normal</option><option value="3">Priorität 3 – niedrig</option></select></label><label class="incident-wide">Bemerkung<textarea name="notes" rows="2" maxlength="500" placeholder="Zusätzliche Lageinformationen (optional)"></textarea></label></div><div class="incident-form-footer"><span>Der Einsatz wird lokal in dieser Simulation gespeichert.</span><button class="primary-button" type="submit">Einsatzstelle anlegen</button></div></form><div class="incident-list-heading"><h2>Laufende Einsätze</h2><span>${active.length}</span></div>${rows||empty("Keine laufenden Einsätze","Über das Formular kann eine neue Einsatzstelle angelegt werden.")}${closed.length?`<details class="closed-incidents"><summary>Abgeschlossene Einsätze (${closed.length})</summary>${closed.map(i=>`<div class="closed-incident"><strong>${esc(i.number)} · ${esc(i.keyword)}</strong><span>${esc(i.address)}</span><button class="text-button danger-text" data-action="delete-incident" data-id="${esc(i.id)}">Löschen</button></div>`).join("")}</details>`:""}</section>`;
 }
 function renderWorkspace() {
   const vehicles=masterData.vehicles.filter(v=>v.assetType==="vehicle");
@@ -222,10 +233,26 @@ function renderModule(view) {
 function showView(view) {
   currentView=views[view]?view:"workspace";
   const config=views[currentView];
-  main.innerHTML=`<section class="view-heading"><div><p class="eyebrow">${config.eyebrow}</p><h1>${config.title}</h1></div><div class="shift-chip"><span class="status-dot"></span> SIMULATION · BEREIT</div></section>${currentView==="workspace"?renderWorkspace():currentView==="vehicles"?renderVehicles():currentView==="stations"?renderStations():currentView==="map"?renderMap():renderModule(currentView)}`;
+  main.innerHTML=`<section class="view-heading"><div><p class="eyebrow">${config.eyebrow}</p><h1>${config.title}</h1></div><div class="shift-chip"><span class="status-dot"></span> SIMULATION · BEREIT</div></section>${currentView==="workspace"?renderWorkspace():currentView==="incidents"?renderIncidents():currentView==="vehicles"?renderVehicles():currentView==="stations"?renderStations():currentView==="map"?renderMap():renderModule(currentView)}`;
   if(currentView==="map") initializeStationMap();
   navButtons.forEach(button=>{const active=button.dataset.view===currentView;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");});
 }
+main.addEventListener("submit",event=>{
+  if(event.target.id!=="incident-form") return;
+  event.preventDefault();
+  const data=new FormData(event.target);
+  const next=incidents.length?Math.max(...incidents.map(i=>Number(String(i.number).replace(/\\D/g,""))||0))+1:1;
+  incidents.unshift({id:`incident-${Date.now()}`,number:`E${String(next).padStart(3,"0")}`,keyword:String(data.get("keyword")||"").trim(),address:String(data.get("address")||"").trim(),type:String(data.get("type")||"Sonstiger Einsatz"),priority:String(data.get("priority")||"2"),notes:String(data.get("notes")||"").trim(),state:"active",createdAt:new Intl.DateTimeFormat("de-DE",{dateStyle:"short",timeStyle:"short"}).format(new Date())});
+  persistIncidents();showView("incidents");
+});
+main.addEventListener("click",event=>{
+  const button=event.target.closest("[data-action]");if(!button)return;
+  const id=button.dataset.id;
+  if(button.dataset.action==="close-incident"){const item=incidents.find(i=>i.id===id);if(item)item.state="closed";}
+  else if(button.dataset.action==="delete-incident"){incidents=incidents.filter(i=>i.id!==id);}
+  else return;
+  persistIncidents();showView(currentView);
+});
 main.addEventListener("change",event=>{
   const target=event.target;
   if(target.dataset.action==="status"){
