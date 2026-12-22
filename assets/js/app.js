@@ -39,7 +39,10 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<"
 let masterData = null;
 let simulationStatuses = {};
 let currentView = "workspace";
-let vehicleFilters = { search: "", municipality: "Alle", station: "Alle" };\nlet stationMap = null;\nlet stationMapMarkers = [];\nconst GEO_CACHE_KEY = "ils-ammerland-geocode-cache-v1";
+let vehicleFilters = { search: "", municipality: "Alle", station: "Alle" };
+let stationMap = null;
+let stationMapMarkers = [];
+const GEO_CACHE_KEY = "ils-ammerland-geocode-cache-v1";
 
 try {
   const saved = JSON.parse(localStorage.getItem(STATUS_KEY) || "{}");
