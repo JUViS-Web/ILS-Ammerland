@@ -1159,8 +1159,8 @@
       "id": "vehicle-100",
       "stationId": "bz-daenikhorst",
       "callsign": null,
-      "type": "LF 10",
-      "notes": "Neufahrzeug 2025/2026; das frühere LF 8/6 wurde 2025 außer Dienst gestellt. Funkrufname nicht sicher bestätigt.",
+      "type": "TLF 3000-W",
+      "notes": "Ersetzt den zuvor eingetragenen LF-10-Datensatz. Funkrufname vorerst nicht hinterlegt.",
       "assetType": "vehicle",
       "initialStatus": "2"
     },
