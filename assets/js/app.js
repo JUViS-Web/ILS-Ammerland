@@ -253,7 +253,7 @@ main.addEventListener("submit",event=>{
   if(event.target.id!=="incident-form") return;
   event.preventDefault();
   const data=new FormData(event.target);
-  const next=incidents.length?Math.max(...incidents.map(i=>Number(String(i.number).replace(/\\D/g,""))||0))+1:1;
+  const next=incidents.length?Math.max(...incidents.map(i=>Number(String(i.number).replace(/\D/g,""))||0))+1:1;
   incidents.unshift({id:`incident-${Date.now()}`,number:`E${String(next).padStart(3,"0")}`,keyword:String(data.get("keyword")||"").trim(),address:String(data.get("address")||"").trim(),type:String(data.get("type")||"Sonstiger Einsatz"),priority:String(data.get("priority")||"2"),notes:String(data.get("notes")||"").trim(),state:"active",createdAt:new Intl.DateTimeFormat("de-DE",{dateStyle:"short",timeStyle:"short"}).format(new Date())});
   persistIncidents();showView("incidents");
 });
