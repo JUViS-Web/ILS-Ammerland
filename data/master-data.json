@@ -1,0 +1,1095 @@
+{
+  "schemaVersion": 1,
+  "dataset": "ILS Ammerland – feste Stammdaten",
+  "lastReviewed": "2026-12-22",
+  "rules": {
+    "masterDataEditableInSimulation": false,
+    "simulationStateEditable": [
+      "status",
+      "availability",
+      "incidentAssignment",
+      "position"
+    ],
+    "statusInitial": "2",
+    "statusOptions": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "sourceNote": "Recherchierte BOS-Fahrzeugdaten, durch den Nutzer für die Übernahme freigegeben. Historische und außer Dienst befindliche Fahrzeuge sind ausgeschlossen. Ungeklärte Einzelangaben sind als Hinweise markiert."
+  },
+  "municipalities": [
+    "Apen",
+    "Bad Zwischenahn",
+    "Edewecht",
+    "Rastede",
+    "Westerstede",
+    "Wiefelstede"
+  ],
+  "stations": [
+    {
+      "id": "apen-apen",
+      "name": "Ortsfeuerwehr Apen",
+      "municipality": "Apen",
+      "address": null
+    },
+    {
+      "id": "apen-bokel-augustfehn",
+      "name": "Ortsfeuerwehr Bokel-Augustfehn",
+      "municipality": "Apen",
+      "address": "Hauptstraße 615, 26689 Vreschen-Bokel"
+    },
+    {
+      "id": "apen-godensholt",
+      "name": "Ortsfeuerwehr Godensholt",
+      "municipality": "Apen",
+      "address": "Edewechter Straße 2, 26689 Godensholt"
+    },
+    {
+      "id": "bz-bad-zwischenahn",
+      "name": "Ortsfeuerwehr Bad Zwischenahn",
+      "municipality": "Bad Zwischenahn",
+      "address": "Im Alten Hof 15, 26160 Bad Zwischenahn"
+    },
+    {
+      "id": "bz-aschhausen",
+      "name": "Ortsfeuerwehr Aschhausen",
+      "municipality": "Bad Zwischenahn",
+      "address": null,
+      "notes": "Wird bei Alarm gemeinsam mit Kayhauserfeld alarmiert."
+    },
+    {
+      "id": "bz-kayhauserfeld",
+      "name": "Ortsfeuerwehr Kayhauserfeld",
+      "municipality": "Bad Zwischenahn",
+      "address": null,
+      "notes": "Wird bei Alarm gemeinsam mit Aschhausen alarmiert."
+    },
+    {
+      "id": "bz-elmendorf",
+      "name": "Ortsfeuerwehr Elmendorf",
+      "municipality": "Bad Zwischenahn",
+      "address": null,
+      "notes": "Zugriff auf Fahrzeuge der FTZ Ammerland in Elmendorf; diese sind nicht als Eigentum der Ortswehr erfasst."
+    },
+    {
+      "id": "bz-ohrwege",
+      "name": "Ortsfeuerwehr Ohrwege",
+      "municipality": "Bad Zwischenahn",
+      "address": null
+    },
+    {
+      "id": "bz-petersfehn",
+      "name": "Ortsfeuerwehr Petersfehn",
+      "municipality": "Bad Zwischenahn",
+      "address": null
+    },
+    {
+      "id": "edewecht-edewecht",
+      "name": "Ortsfeuerwehr Edewecht",
+      "municipality": "Edewecht",
+      "address": "Oldenburger Straße 70C, 26188 Edewecht"
+    },
+    {
+      "id": "edewecht-friedrichsfehn",
+      "name": "Ortsfeuerwehr Friedrichsfehn",
+      "municipality": "Edewecht",
+      "address": "Florian-von-Lorch-Straße 1, 26188 Edewecht"
+    },
+    {
+      "id": "edewecht-osterscheps",
+      "name": "Ortsfeuerwehr Osterscheps",
+      "municipality": "Edewecht",
+      "address": "Hemeler Straße 1, 26188 Edewecht"
+    },
+    {
+      "id": "edewecht-jeddeloh-ii",
+      "name": "Ortsfeuerwehr Jeddeloh II",
+      "municipality": "Edewecht",
+      "address": null
+    },
+    {
+      "id": "rasted-rastede",
+      "name": "Ortsfeuerwehr Rastede",
+      "municipality": "Rastede",
+      "address": "Kleibroker Straße 111 A, 26180 Rastede"
+    },
+    {
+      "id": "rasted-hahn",
+      "name": "Ortsfeuerwehr Hahn",
+      "municipality": "Rastede",
+      "address": null
+    },
+    {
+      "id": "rasted-loy-barghorn",
+      "name": "Ortsfeuerwehr Loy-Barghorn",
+      "municipality": "Rastede",
+      "address": null
+    },
+    {
+      "id": "rasted-ipwege-wahnbek",
+      "name": "Ortsfeuerwehr Ipwege-Wahnbek",
+      "municipality": "Rastede",
+      "address": null
+    },
+    {
+      "id": "rasted-neusuedende",
+      "name": "Ortsfeuerwehr Neusüdende",
+      "municipality": "Rastede",
+      "address": null
+    },
+    {
+      "id": "wst-westerstede",
+      "name": "Ortsfeuerwehr Westerstede",
+      "municipality": "Westerstede",
+      "address": null
+    },
+    {
+      "id": "wst-ocholt-howiek",
+      "name": "Ortsfeuerwehr Ocholt-Howiek",
+      "municipality": "Westerstede",
+      "address": null
+    },
+    {
+      "id": "wst-garnholt",
+      "name": "Ortsfeuerwehr Garnholt",
+      "municipality": "Westerstede",
+      "address": null
+    },
+    {
+      "id": "wst-halsbek",
+      "name": "Ortsfeuerwehr Halsbek",
+      "municipality": "Westerstede",
+      "address": null
+    },
+    {
+      "id": "wst-hollriede",
+      "name": "Ortsfeuerwehr Hollriede",
+      "municipality": "Westerstede",
+      "address": null
+    },
+    {
+      "id": "wst-linswege",
+      "name": "Ortsfeuerwehr Linswege",
+      "municipality": "Westerstede",
+      "address": null
+    },
+    {
+      "id": "wiefelstede-wiefelstede",
+      "name": "Ortsfeuerwehr Wiefelstede",
+      "municipality": "Wiefelstede",
+      "address": null
+    },
+    {
+      "id": "wiefelstede-gristede",
+      "name": "Ortsfeuerwehr Gristede",
+      "municipality": "Wiefelstede",
+      "address": null
+    },
+    {
+      "id": "wiefelstede-metjendorf-neuenkruege",
+      "name": "Ortsfeuerwehr Metjendorf-Neuenkruge",
+      "municipality": "Wiefelstede",
+      "address": "Kornweg 5a, 26215 Wiefelstede OT Heidkamp"
+    },
+    {
+      "id": "wiefelstede-mollberg",
+      "name": "Ortsfeuerwehr Mollberg",
+      "municipality": "Wiefelstede",
+      "address": null
+    },
+    {
+      "id": "wiefelstede-spohle",
+      "name": "Ortsfeuerwehr Spohle",
+      "municipality": "Wiefelstede",
+      "address": null
+    }
+  ],
+  "vehicles": [
+    {
+      "id": "vehicle-001",
+      "stationId": "apen-apen",
+      "callsign": "Florian Ammerland 11/11-1",
+      "type": "ELW 1",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-002",
+      "stationId": "apen-apen",
+      "callsign": "Florian Ammerland 11/48-1",
+      "type": "TLF 3000",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-003",
+      "stationId": "apen-apen",
+      "callsign": "Florian Ammerland 11/83-1",
+      "type": null,
+      "notes": "Fahrzeugtyp noch nicht geklärt; Datensatz auf Nutzerangabe zurückgehend.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-004",
+      "stationId": "apen-apen",
+      "callsign": "Florian Ammerland 11/44-1",
+      "type": "LF 20 KatS",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-005",
+      "stationId": "apen-apen",
+      "callsign": "Florian Ammerland 11/63-1",
+      "type": "GW-L2",
+      "notes": "Fahrzeugbezeichnung aus Nutzerangabe „LGW L2“ normalisiert.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-006",
+      "stationId": "apen-apen",
+      "callsign": "Florian Ammerland 11/19-1",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-007",
+      "stationId": "apen-apen",
+      "callsign": null,
+      "type": "Hochwasserboot",
+      "notes": "Anhänger Boot 01; Rufname nicht eindeutig angegeben.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-008",
+      "stationId": "apen-bokel-augustfehn",
+      "callsign": "Florian Ammerland 11/17-02",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-009",
+      "stationId": "apen-bokel-augustfehn",
+      "callsign": "Florian Ammerland 11/45-02",
+      "type": "LF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-010",
+      "stationId": "apen-bokel-augustfehn",
+      "callsign": "Florian Ammerland 11/46-02",
+      "type": "HLF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-011",
+      "stationId": "apen-bokel-augustfehn",
+      "callsign": null,
+      "type": "RTB 2",
+      "notes": "Boot „Edo“; kein Funkrufname im Datensatz.",
+      "assetType": "boat",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-012",
+      "stationId": "apen-godensholt",
+      "callsign": "Florian Ammerland 11/45-03",
+      "type": "LF 8/6",
+      "notes": "BOS-Profil nennt 11/45-03; Nutzer hatte zuvor 11/45-1 angegeben. Abweichung dokumentiert.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-013",
+      "stationId": "bz-bad-zwischenahn",
+      "callsign": "Florian Ammerland 12/11-01",
+      "type": "ELW 1",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-014",
+      "stationId": "bz-bad-zwischenahn",
+      "callsign": "Florian Ammerland 12/23-01",
+      "type": "TLF 16/25",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-015",
+      "stationId": "bz-bad-zwischenahn",
+      "callsign": "Florian Ammerland 12/43-01",
+      "type": "LF 8",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-016",
+      "stationId": "bz-bad-zwischenahn",
+      "callsign": "Florian Ammerland 12/48-01",
+      "type": "HLF 20",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-017",
+      "stationId": "bz-bad-zwischenahn",
+      "callsign": "Florian Ammerland 12/52-01",
+      "type": "RW-LbW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-018",
+      "stationId": "bz-bad-zwischenahn",
+      "callsign": "Florian Ammerland 12/68-01",
+      "type": "GW-L2",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-019",
+      "stationId": "bz-bad-zwischenahn",
+      "callsign": null,
+      "type": "Lichtmastanhänger 59 kVA",
+      "notes": "Kein eigener Funkrufname im Profil.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-020",
+      "stationId": "bz-aschhausen",
+      "callsign": "Florian Ammerland 12/46-02",
+      "type": "HLF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-021",
+      "stationId": "bz-aschhausen",
+      "callsign": "Florian Ammerland 80/71-01",
+      "type": "GW-S/D",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-022",
+      "stationId": "bz-aschhausen",
+      "callsign": null,
+      "type": "TSA",
+      "notes": "Tragkraftspritzenanhänger.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-023",
+      "stationId": "bz-kayhauserfeld",
+      "callsign": "Florian Ammerland 12/45-5",
+      "type": "LF 10/6",
+      "notes": "Schreibweise 12/45-5 gemäß BOS-Profil; nicht eigenmächtig auf zweistellige Endung geändert.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-024",
+      "stationId": "bz-elmendorf",
+      "callsign": "Florian Ammerland 12/17-04",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-025",
+      "stationId": "bz-elmendorf",
+      "callsign": "Florian Ammerland 12/43-04",
+      "type": "LF 8",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-026",
+      "stationId": "bz-ohrwege",
+      "callsign": "Florian Ammerland 12/46-07",
+      "type": "HLF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-027",
+      "stationId": "bz-petersfehn",
+      "callsign": "Florian Ammerland 12/46-08",
+      "type": "HLF 10/6",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-028",
+      "stationId": "bz-petersfehn",
+      "callsign": "Florian Ammerland 12/23-08",
+      "type": "TLF 3000",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-029",
+      "stationId": "bz-petersfehn",
+      "callsign": "Florian Ammerland 12/17-08",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-030",
+      "stationId": "edewecht-edewecht",
+      "callsign": "Florian Ammerland 13/11-01",
+      "type": "ELW 1",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-031",
+      "stationId": "edewecht-edewecht",
+      "callsign": "Florian Ammerland 13/17-01",
+      "type": "MTF",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-032",
+      "stationId": "edewecht-edewecht",
+      "callsign": "Florian Ammerland 13/26-01",
+      "type": "TLF 4000",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-033",
+      "stationId": "edewecht-edewecht",
+      "callsign": "Florian Ammerland 13/48-01",
+      "type": "HLF 20",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-034",
+      "stationId": "edewecht-edewecht",
+      "callsign": "Florian Ammerland 13/44-01",
+      "type": "LF 20 KatS (NDS)",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-035",
+      "stationId": "edewecht-edewecht",
+      "callsign": "Florian Ammerland 13/67-01",
+      "type": "WLF-K",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-036",
+      "stationId": "edewecht-edewecht",
+      "callsign": null,
+      "type": "AB-Logistik",
+      "notes": "Abrollbehälter; kein eigener Funkrufname im Profil.",
+      "assetType": "container",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-037",
+      "stationId": "edewecht-edewecht",
+      "callsign": null,
+      "type": "AB-Tank 8000 L",
+      "notes": "Abrollbehälter; kein eigener Funkrufname im Profil.",
+      "assetType": "container",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-038",
+      "stationId": "edewecht-friedrichsfehn",
+      "callsign": "Florian Ammerland 13/17-02",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-039",
+      "stationId": "edewecht-friedrichsfehn",
+      "callsign": "Florian Ammerland 13/21-02",
+      "type": "TLF 3000-V",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-040",
+      "stationId": "edewecht-friedrichsfehn",
+      "callsign": "Florian Ammerland 13/47-02",
+      "type": "LF 20",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-041",
+      "stationId": "edewecht-osterscheps",
+      "callsign": "Florian Ammerland 13/21-05",
+      "type": "TLF 16/24",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-042",
+      "stationId": "edewecht-osterscheps",
+      "callsign": "Florian Ammerland 13/45-05",
+      "type": "LF 10/6",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-043",
+      "stationId": "edewecht-jeddeloh-ii",
+      "callsign": "Florian Ammerland 13/64-04",
+      "type": "GW-L1",
+      "notes": "Einzelner BOS-Fahrzeugdatensatz; übriger Fuhrpark noch nicht vollständig recherchiert.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-044",
+      "stationId": "rasted-rastede",
+      "callsign": "Florian Ammerland 14/11-01",
+      "type": "ELW 1",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-045",
+      "stationId": "rasted-rastede",
+      "callsign": "Florian Ammerland 14/17-01",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-046",
+      "stationId": "rasted-rastede",
+      "callsign": "Florian Ammerland 14/47-01",
+      "type": "LF 20",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-047",
+      "stationId": "rasted-rastede",
+      "callsign": "Florian Ammerland 14/48-01",
+      "type": "HLF 20/16",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-048",
+      "stationId": "rasted-rastede",
+      "callsign": "Florian Ammerland 14/51-01",
+      "type": "GW-L2 TH",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-049",
+      "stationId": "rasted-rastede",
+      "callsign": "Florian Ammerland 14/69-01",
+      "type": "MZF",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-050",
+      "stationId": "rasted-rastede",
+      "callsign": null,
+      "type": "Gefahrgutanhänger",
+      "notes": "Kein eigener Funkrufname im Profil.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-051",
+      "stationId": "rasted-rastede",
+      "callsign": null,
+      "type": "Tragkraftspritzenanhänger",
+      "notes": "Kein eigener Funkrufname im Profil.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-052",
+      "stationId": "rasted-rastede",
+      "callsign": null,
+      "type": "Notstromanhänger 100 kVA mit Lichtmast",
+      "notes": "Kein eigener Funkrufname im Profil.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-053",
+      "stationId": "rasted-hahn",
+      "callsign": "Florian Ammerland 14/17-02",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-054",
+      "stationId": "rasted-hahn",
+      "callsign": "Florian Ammerland 14/26-02",
+      "type": "TLF 4000",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-055",
+      "stationId": "rasted-hahn",
+      "callsign": "Florian Ammerland 14/45-02",
+      "type": "LF 10/6",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-056",
+      "stationId": "rasted-hahn",
+      "callsign": null,
+      "type": "FwA-RTB",
+      "notes": "Rettungsbootanhänger.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-057",
+      "stationId": "rasted-loy-barghorn",
+      "callsign": "Florian Ammerland 14/40-04",
+      "type": "TSF",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-058",
+      "stationId": "rasted-loy-barghorn",
+      "callsign": "Florian Ammerland 14/45-04",
+      "type": "LF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-059",
+      "stationId": "rasted-loy-barghorn",
+      "callsign": "Florian Ammerland 14/46-04",
+      "type": "HLF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-060",
+      "stationId": "rasted-loy-barghorn",
+      "callsign": null,
+      "type": "TSA",
+      "notes": "Anhänger für die Jugendfeuerwehr.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-061",
+      "stationId": "rasted-ipwege-wahnbek",
+      "callsign": "Florian Ammerland 14/47-03",
+      "type": "LF 20",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-062",
+      "stationId": "rasted-ipwege-wahnbek",
+      "callsign": "Florian Ammerland 14/62-03",
+      "type": "GW-L2",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-063",
+      "stationId": "rasted-neusuedende",
+      "callsign": "Florian Ammerland 14/40-05",
+      "type": "TSF",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-064",
+      "stationId": "wst-westerstede",
+      "callsign": "Florian Ammerland 15/11-01",
+      "type": "ELW 1",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-065",
+      "stationId": "wst-westerstede",
+      "callsign": "Florian Ammerland 15/17-01",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-066",
+      "stationId": "wst-westerstede",
+      "callsign": "Florian Ammerland 15/26-01",
+      "type": "TLF 4000",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-067",
+      "stationId": "wst-westerstede",
+      "callsign": "Florian Ammerland 15/43-01",
+      "type": "LF 8",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-068",
+      "stationId": "wst-westerstede",
+      "callsign": "Florian Ammerland 15/47-01",
+      "type": "LF 20",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-069",
+      "stationId": "wst-westerstede",
+      "callsign": "Florian Ammerland 15/52-01",
+      "type": "RW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-070",
+      "stationId": "wst-ocholt-howiek",
+      "callsign": "Florian Ammerland 15/17-07",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-071",
+      "stationId": "wst-ocholt-howiek",
+      "callsign": "Florian Ammerland 15/24-07",
+      "type": "TLF 3000",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-072",
+      "stationId": "wst-ocholt-howiek",
+      "callsign": "Florian Ammerland 15/45-07",
+      "type": "LF 8/6",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-073",
+      "stationId": "wst-garnholt",
+      "callsign": "Florian Ammerland 15/45-02",
+      "type": "LF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-074",
+      "stationId": "wst-halsbek",
+      "callsign": "Florian Ammerland 15/24-03",
+      "type": "TLF 3000-TH",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-075",
+      "stationId": "wst-halsbek",
+      "callsign": "Florian Ammerland 15/45-03",
+      "type": "LF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-076",
+      "stationId": "wst-hollriede",
+      "callsign": "Florian Ammerland 15/17-04",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-077",
+      "stationId": "wst-hollriede",
+      "callsign": "Florian Ammerland 15/43-04",
+      "type": "LF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-078",
+      "stationId": "wst-linswege",
+      "callsign": "Florian Ammerland 15/45-06",
+      "type": "LF 8/6",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-079",
+      "stationId": "wiefelstede-wiefelstede",
+      "callsign": "Florian Ammerland 16/11-01",
+      "type": "ELW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-080",
+      "stationId": "wiefelstede-wiefelstede",
+      "callsign": "Florian Ammerland 16/17-01",
+      "type": "MTF",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-081",
+      "stationId": "wiefelstede-wiefelstede",
+      "callsign": "Florian Ammerland 16/23-01",
+      "type": "TLF 20/25",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-082",
+      "stationId": "wiefelstede-wiefelstede",
+      "callsign": "Florian Ammerland 16/45-01",
+      "type": "LF 8/6",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-083",
+      "stationId": "wiefelstede-wiefelstede",
+      "callsign": "Florian Ammerland 16/48-01",
+      "type": "HLF 20",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-084",
+      "stationId": "wiefelstede-wiefelstede",
+      "callsign": "Florian Ammerland 16/51-01",
+      "type": "RW 2",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-085",
+      "stationId": "wiefelstede-wiefelstede",
+      "callsign": null,
+      "type": "FwA Jugendfeuerwehr",
+      "notes": "Kein eigener Funkrufname im Profil.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-086",
+      "stationId": "wiefelstede-wiefelstede",
+      "callsign": null,
+      "type": "TSA",
+      "notes": "Kein eigener Funkrufname im Profil.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-087",
+      "stationId": "wiefelstede-gristede",
+      "callsign": "Florian Ammerland 16/45-02",
+      "type": "LF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-088",
+      "stationId": "wiefelstede-gristede",
+      "callsign": "Florian Ammerland 16/61-02",
+      "type": "SW 1000",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-089",
+      "stationId": "wiefelstede-gristede",
+      "callsign": null,
+      "type": "FwA-Stromerzeuger",
+      "notes": "Stromerzeugeranhänger.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-090",
+      "stationId": "wiefelstede-metjendorf-neuenkruege",
+      "callsign": "Florian Ammerland 16/17-03",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-091",
+      "stationId": "wiefelstede-metjendorf-neuenkruege",
+      "callsign": "Florian Ammerland 16/45-03",
+      "type": "LF 10",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-092",
+      "stationId": "wiefelstede-metjendorf-neuenkruege",
+      "callsign": "Florian Ammerland 16/47-03",
+      "type": "LF 20/16",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-093",
+      "stationId": "wiefelstede-metjendorf-neuenkruege",
+      "callsign": "Florian Ammerland 16/48-03",
+      "type": "HLF 20",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-094",
+      "stationId": "wiefelstede-mollberg",
+      "callsign": "Florian Ammerland 16/23-04",
+      "type": "TLF 16/25",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-095",
+      "stationId": "wiefelstede-mollberg",
+      "callsign": "Florian Ammerland 16/45-04",
+      "type": "LF 8/6",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-096",
+      "stationId": "wiefelstede-spohle",
+      "callsign": "Florian Ammerland 16/17-06",
+      "type": "MTW",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-097",
+      "stationId": "wiefelstede-spohle",
+      "callsign": "Florian Ammerland 16/45-06",
+      "type": "LF 10/6",
+      "notes": null,
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-098",
+      "stationId": "wiefelstede-spohle",
+      "callsign": null,
+      "type": "FwA Schlauchboot",
+      "notes": "Schlauchbootanhänger.",
+      "assetType": "trailer",
+      "initialStatus": "2"
+    }
+  ]
+}
