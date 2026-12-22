@@ -39,6 +39,7 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<"
 let masterData = null;
 let simulationStatuses = {};
 let currentView = "workspace";
+let vehicleFilters = { search: "", municipality: "Alle", station: "Alle" };
 
 try {
   const saved = JSON.parse(localStorage.getItem(STATUS_KEY) || "{}");
@@ -82,12 +83,29 @@ function renderWorkspace() {
   </section>`;
 }
 function renderVehicles() {
-  const grouped=masterData.stations.map(station=>{
-    const list=masterData.vehicles.filter(v=>v.stationId===station.id);
+  const municipalities=[...new Set(masterData.stations.map(s=>s.municipality))].sort((a,b)=>a.localeCompare(b,"de"));
+  const stationOptions=masterData.stations.filter(s=>vehicleFilters.municipality==="Alle"||s.municipality===vehicleFilters.municipality).sort((a,b)=>a.name.localeCompare(b.name,"de"));
+  const filteredStations=masterData.stations.filter(station=>
+    (vehicleFilters.municipality==="Alle"||station.municipality===vehicleFilters.municipality)&&
+    (vehicleFilters.station==="Alle"||station.id===vehicleFilters.station)
+  );
+  const query=vehicleFilters.search.trim().toLocaleLowerCase("de");
+  const grouped=filteredStations.map(station=>{
+    const list=masterData.vehicles.filter(v=>v.stationId===station.id&&
+      (!query||[station.name,station.municipality,v.callsign,v.type,v.notes].filter(Boolean).join(" ").toLocaleLowerCase("de").includes(query)));
     if (!list.length) return "";
     return `<section class="panel station-vehicle-panel"><header class="panel-heading"><h2>${esc(station.name)}</h2><span class="subtle">${esc(station.municipality)}</span></header>${vehicleRows(list)}</section>`;
   }).join("");
-  return `<section class="management-layout"><div class="section-toolbar"><div><h2>Fester Fahrzeug- und Gerätestamm</h2><p>${masterData.vehicles.length} Datensätze · ${masterData.vehicles.filter(v=>v.assetType==="vehicle").length} Fahrzeuge</p></div></div><div class="module-notice"><span class="notice-mark">i</span><span>Funkrufnamen, Fahrzeugtypen und Zuordnungen sind feste Stammdaten. Ausschließlich der Simulationsstatus kann hier verändert werden.</span></div>${grouped}</section>`;
+  const count=filteredStations.reduce((sum,station)=>sum+masterData.vehicles.filter(v=>v.stationId===station.id&&(!query||[station.name,station.municipality,v.callsign,v.type,v.notes].filter(Boolean).join(" ").toLocaleLowerCase("de").includes(query))).length,0);
+  return `<section class="management-layout"><div class="section-toolbar"><div><h2>Fester Fahrzeug- und Gerätestamm</h2><p>${count} angezeigte Datensätze · ${masterData.vehicles.length} insgesamt · ${masterData.stations.length} Wachen</p></div></div>
+  <div class="vehicle-filterbar">
+    <label class="vehicle-search-label">Suche<input id="vehicle-search" type="search" value="${esc(vehicleFilters.search)}" placeholder="Funkrufname, Fahrzeugtyp oder Wache …"></label>
+    <label>Kommune<select id="vehicle-municipality"><option value="Alle">Alle Kommunen</option>${municipalities.map(m=>`<option value="${esc(m)}" ${vehicleFilters.municipality===m?"selected":""}>${esc(m)}</option>`).join("")}</select></label>
+    <label>Wache<select id="vehicle-station"><option value="Alle">Alle Wachen</option>${stationOptions.map(s=>`<option value="${esc(s.id)}" ${vehicleFilters.station===s.id?"selected":""}>${esc(s.name)}</option>`).join("")}</select></label>
+    <button class="secondary-button" type="button" data-action="reset-vehicle-filters">Zurücksetzen</button>
+  </div>
+  <div class="module-notice"><span class="notice-mark">i</span><span>Funkrufnamen, Fahrzeugtypen und Zuordnungen sind feste Stammdaten. Ausschließlich der Simulationsstatus kann hier verändert werden.</span></div>
+  ${grouped||empty("Keine Treffer","Passe die Suche oder die Filter für Kommune und Wache an.")}</section>`;
 }
 function renderStations() {
   const rows=masterData.stations.map(station=>{
