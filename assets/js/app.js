@@ -228,7 +228,7 @@ async function initializeStationMap() {
     const value=event.target.value;
     const visible=[];
     stationMapMarkers.forEach(item=>{
-      const show=value==="Alle"||item.municipality===value;
+      const show=item.municipality==="Einsatz"||value==="Alle"||item.municipality===value;
       if(show){if(!stationMap.hasLayer(item.marker)) item.marker.addTo(stationMap);visible.push(item.marker.getLatLng());}
       else if(stationMap.hasLayer(item.marker)) stationMap.removeLayer(item.marker);
     });
