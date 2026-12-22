@@ -10,3 +10,34 @@
 .vehicle-filterbar .secondary-button{height:36px}
 @media(max-width:850px){.vehicle-filterbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.vehicle-filterbar{grid-template-columns:1fr}.vehicle-filterbar .secondary-button{width:100%}}
+
+/* Kommunal gruppierte Wachenübersicht */
+.station-overview-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#d3d6d8;border:1px solid #c9ccce;border-radius:5px;overflow:hidden}
+.station-overview-strip>div{display:flex;flex-direction:column;gap:3px;padding:12px 15px;background:#f7f8f8}
+.station-overview-strip strong{font-size:19px;font-weight:650;color:#30363a;font-variant-numeric:tabular-nums}
+.station-overview-strip span{font-size:10px;color:#747c81}
+.municipality-list{display:flex;flex-direction:column;gap:9px}
+.municipality-group{background:#f8f9f9;border:1px solid #c9ccce;border-radius:5px;overflow:hidden}
+.municipality-group>summary{list-style:none;display:flex;align-items:center;gap:14px;min-height:54px;padding:0 15px;cursor:pointer;background:#eff0f1}
+.municipality-group>summary::-webkit-details-marker{display:none}
+.municipality-group>summary:hover{background:#e9ebec}
+.municipality-name{font-size:13px;font-weight:700;color:#343a3e;min-width:145px}
+.municipality-meta{font-size:10px;color:#727a7f;flex:1}
+.municipality-chevron{font-size:18px;color:#747c81;transition:transform .15s}
+.municipality-group[open] .municipality-chevron{transform:rotate(180deg)}
+.municipality-stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px}
+.station-detail{min-width:0;padding:12px;background:#fff;border:1px solid #d8dbdd;border-radius:4px}
+.station-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.station-detail h3{margin:0 0 4px;font-size:11px;font-weight:700;color:#343a3e}
+.station-address{margin:0;color:#7a8287;font-size:10px;line-height:1.45}
+.station-counts{display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap;color:#747c81;font-size:9px}
+.station-counts strong{color:#42494e;font-size:11px;font-variant-numeric:tabular-nums}
+.station-asset-list{list-style:none;padding:9px 0 0;margin:8px 0 0;border-top:1px solid #eceeef;display:flex;flex-direction:column;gap:5px}
+.station-asset-list li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:baseline;gap:7px;font-size:9px;color:#737b80}
+.station-asset-list li strong{font-size:10px;font-weight:600;color:#4a5257}
+.station-asset-list li>span:last-child{text-align:right}
+.asset-kind{color:#899095}
+.station-no-assets{margin:10px 0 0;padding-top:8px;border-top:1px solid #eceeef;color:#858d91;font-size:10px}
+.station-note{margin:9px 0 0;padding:8px 9px;background:#f1f2f2;border-left:2px solid #aeb4b7;color:#697176;font-size:9px;line-height:1.45}
+@media(max-width:700px){.municipality-stations{grid-template-columns:1fr}.municipality-group>summary{gap:8px;padding:0 11px}.municipality-name{min-width:0;flex:1}.municipality-meta{text-align:right;font-size:9px}.station-overview-strip>div{padding:10px}.station-overview-strip strong{font-size:17px}.station-asset-list li{grid-template-columns:62px minmax(0,1fr) auto}}
+@media(max-width:420px){.municipality-group>summary{flex-wrap:wrap;padding:9px 11px}.municipality-name{flex-basis:100%}.municipality-meta{text-align:left}.municipality-chevron{margin-left:auto;margin-top:-22px}}
