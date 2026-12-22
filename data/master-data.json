@@ -19,7 +19,7 @@
       "5",
       "6"
     ],
-    "sourceNote": "Recherchierte BOS-Fahrzeugdaten, durch den Nutzer für die Übernahme freigegeben. Historische und außer Dienst befindliche Fahrzeuge sind ausgeschlossen. Ungeklärte Einzelangaben sind als Hinweise markiert."
+    "sourceNote": "Recherchierte BOS-Fahrzeugdaten, durch den Nutzer für die Übernahme freigegeben. Historische und außer Dienst befindliche Fahrzeuge sind ausgeschlossen. Ungeklärte Einzelangaben sind als Hinweise markiert. Ergänzungen vom 22.12.2026: Ortswehrverzeichnis mit dem Oldenburgischen Feuerwehrverband und kommunalen Quellen abgeglichen; Rufnamen ohne eindeutigen Nachweis bleiben null."
   },
   "municipalities": [
     "Apen",
@@ -34,7 +34,7 @@
       "id": "apen-apen",
       "name": "Ortsfeuerwehr Apen",
       "municipality": "Apen",
-      "address": null
+      "address": "An den Norderbäke 2, 26689 Apen"
     },
     {
       "id": "apen-bokel-augustfehn",
@@ -206,6 +206,61 @@
       "name": "Ortsfeuerwehr Spohle",
       "municipality": "Wiefelstede",
       "address": null
+    },
+    {
+      "id": "apen-nordloh-tange",
+      "name": "Ortsfeuerwehr Nordloh-Tange",
+      "municipality": "Apen",
+      "address": "Tanger Hauptstraße 35, 26689 Tange"
+    },
+    {
+      "id": "bz-daenikhorst",
+      "name": "Ortsfeuerwehr Dänikhorst",
+      "municipality": "Bad Zwischenahn",
+      "address": "Hauptstraße 26b, 26160 Bad Zwischenahn"
+    },
+    {
+      "id": "bz-ofen",
+      "name": "Ortsfeuerwehr Ofen",
+      "municipality": "Bad Zwischenahn",
+      "address": "Hermann-Ehlers-Straße 5c, 26160 Bad Zwischenahn"
+    },
+    {
+      "id": "edewecht-husbaeke",
+      "name": "Ortsfeuerwehr Husbäke",
+      "municipality": "Edewecht",
+      "address": "Bachmannsweg 55, 26188 Edewecht"
+    },
+    {
+      "id": "rasted-suedbaeke",
+      "name": "Ortsfeuerwehr Südbäke",
+      "municipality": "Rastede",
+      "address": "Delfshauser Straße 1, 26180 Rastede"
+    },
+    {
+      "id": "wst-hollwege",
+      "name": "Ortsfeuerwehr Hollwege",
+      "municipality": "Westerstede",
+      "address": "Am Grashoff, 26655 Westerstede"
+    },
+    {
+      "id": "wst-torsholt",
+      "name": "Ortsfeuerwehr Torsholt",
+      "municipality": "Westerstede",
+      "address": "Am Horn 3, 26655 Westerstede"
+    },
+    {
+      "id": "wst-westerloy",
+      "name": "Ortsfeuerwehr Westerloy",
+      "municipality": "Westerstede",
+      "address": "In der Loge 13, 26655 Westerstede"
+    },
+    {
+      "id": "wiefelstede-neuenkruge-borbeck",
+      "name": "Ortsfeuerwehr Neuenkruge-Borbeck",
+      "municipality": "Wiefelstede",
+      "address": "Kornweg 5a, 26215 Wiefelstede OT Heidkamp",
+      "notes": "Gemeinsamer Standort mit Metjendorf; organisatorische Abgrenzung gemäß OFV-Verzeichnis, Fahrzeugzuordnung noch nicht separat bestätigt."
     }
   ],
   "vehicles": [
@@ -1089,6 +1144,114 @@
       "type": "FwA Schlauchboot",
       "notes": "Schlauchbootanhänger.",
       "assetType": "trailer",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-099",
+      "stationId": "apen-nordloh-tange",
+      "callsign": "Florian Ammerland 11/45-04",
+      "type": "LF 10",
+      "notes": "BOS-Fahrzeugdatensatz.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-100",
+      "stationId": "bz-daenikhorst",
+      "callsign": null,
+      "type": "LF 10",
+      "notes": "Neufahrzeug 2025/2026; das frühere LF 8/6 wurde 2025 außer Dienst gestellt. Funkrufname nicht sicher bestätigt.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-101",
+      "stationId": "bz-ofen",
+      "callsign": null,
+      "type": "TLF 3000",
+      "notes": "Offizielle Fahrzeugübergabe im Oktober 2026; Funkrufname im öffentlichen Bericht nicht genannt.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-102",
+      "stationId": "edewecht-husbaeke",
+      "callsign": "Florian Ammerland 13/45-03",
+      "type": "LF 10",
+      "notes": "Fahrzeugseite der Ortsfeuerwehr nennt den Rufnamen 13-45-3.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-103",
+      "stationId": "edewecht-husbaeke",
+      "callsign": "Florian Ammerland 13/20-03",
+      "type": "TLF 2000",
+      "notes": "Fahrzeugseite der Ortsfeuerwehr nennt den Rufnamen 13-20-3.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-104",
+      "stationId": "edewecht-husbaeke",
+      "callsign": "Florian Ammerland 13/51-03",
+      "type": "RW 1",
+      "notes": "Fahrzeugseite der Ortsfeuerwehr nennt den Rufnamen 13-51-3.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-105",
+      "stationId": "edewecht-husbaeke",
+      "callsign": "Florian Ammerland 13/17-03",
+      "type": "MTW",
+      "notes": "BOS-Fahrzeugdatensatz.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-106",
+      "stationId": "rasted-suedbaeke",
+      "callsign": null,
+      "type": "StLF 10/6",
+      "notes": "Fahrzeugtyp und Ersatz des früheren LF 8 belegt; aktueller Funkrufname nicht sicher bestätigt.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-107",
+      "stationId": "wst-hollwege",
+      "callsign": "Florian Ammerland 15/64-05",
+      "type": "GW-L1",
+      "notes": "BOS-Fahrzeugdatensatz; Indienststellung 2019.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-108",
+      "stationId": "wst-westerloy",
+      "callsign": "Florian Ammerland 15/45-09",
+      "type": "LF 8/6",
+      "notes": "BOS-Wachenprofil.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-109",
+      "stationId": "wst-westerloy",
+      "callsign": "Florian Ammerland 80/66-01",
+      "type": "WLF 32",
+      "notes": "Katastrophenschutz Niedersachsen; bei OF Westerloy stationiert.",
+      "assetType": "vehicle",
+      "initialStatus": "2"
+    },
+    {
+      "id": "vehicle-110",
+      "stationId": "wst-westerloy",
+      "callsign": null,
+      "type": "AB-VEG",
+      "notes": "Abrollbehälter Vegetationsbrandbekämpfung zum WLF 32.",
+      "assetType": "container",
       "initialStatus": "2"
     }
   ]
