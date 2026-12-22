@@ -108,12 +108,31 @@ function renderVehicles() {
   ${grouped||empty("Keine Treffer","Passe die Suche oder die Filter für Kommune und Wache an.")}</section>`;
 }
 function renderStations() {
-  const rows=masterData.stations.map(station=>{
-    const list=masterData.vehicles.filter(v=>v.stationId===station.id);
-    const count=list.filter(v=>v.assetType==="vehicle").length;
-    return `<tr><td class="primary-cell">${esc(station.name)}</td><td>${esc(station.municipality)}</td><td>${esc(station.address || "—")}</td><td>${count}</td><td>${list.length-count}</td></tr>`;
+  const municipalities=masterData.municipalities?.length
+    ? masterData.municipalities
+    : [...new Set(masterData.stations.map(s=>s.municipality))].sort((a,b)=>a.localeCompare(b,"de"));
+  const totalVehicles=masterData.vehicles.filter(v=>v.assetType==="vehicle").length;
+  const totalOther=masterData.vehicles.length-totalVehicles;
+  const groups=municipalities.map((municipality,index)=>{
+    const stations=masterData.stations.filter(s=>s.municipality===municipality).sort((a,b)=>a.name.localeCompare(b.name,"de"));
+    const groupVehicles=masterData.vehicles.filter(v=>stations.some(s=>s.id===v.stationId));
+    const vehicleCount=groupVehicles.filter(v=>v.assetType==="vehicle").length;
+    const otherCount=groupVehicles.length-vehicleCount;
+    const cards=stations.map(station=>{
+      const assets=masterData.vehicles.filter(v=>v.stationId===station.id);
+      const vehicles=assets.filter(v=>v.assetType==="vehicle");
+      const other=assets.filter(v=>v.assetType!=="vehicle");
+      const assetList=assets.length
+        ? `<ul class="station-asset-list">${assets.map(v=>`<li><span class="asset-kind">${v.assetType==="vehicle"?"Fahrzeug":v.assetType==="boat"?"Boot":v.assetType==="container"?"Abrollbehälter":"Anhänger"}</span><strong>${esc(v.type)}</strong><span>${esc(v.callsign||"Funkrufname offen")}</span></li>`).join("")}</ul>`
+        : `<p class="station-no-assets">Derzeit keine Fahrzeuge oder Einsatzmittel zugeordnet.</p>`;
+      return `<article class="station-detail"><div class="station-detail-head"><div><h3>${esc(station.name)}</h3><p class="station-address">${esc(station.address||"Adresse noch nicht hinterlegt")}</p></div><div class="station-counts"><span><strong>${vehicles.length}</strong> Fahrzeuge</span><span><strong>${other.length}</strong> weitere Mittel</span></div></div>${assetList}${station.notes?`<p class="station-note">${esc(station.notes)}</p>`:""}</article>`;
+    }).join("");
+    return `<details class="municipality-group" ${index===0?"open":""}><summary><span class="municipality-name">${esc(municipality)}</span><span class="municipality-meta">${stations.length} Wachen · ${vehicleCount} Fahrzeuge · ${otherCount} weitere Mittel</span><span class="municipality-chevron">⌄</span></summary><div class="municipality-stations">${cards||empty("Keine Wachen hinterlegt","Für diese Kommune sind noch keine Standorte erfasst.")}</div></details>`;
   }).join("");
-  return `<section class="management-layout"><div class="section-toolbar"><div><h2>Standorte im Landkreis Ammerland</h2><p>${masterData.stations.length} hinterlegte Standorte in sechs Kommunen</p></div></div><div class="module-notice"><span class="notice-mark">i</span><span>Das Wachenverzeichnis ist Bestandteil der festen Stammdaten. Neue Wachen können in der Simulation nicht angelegt oder bestehende verändert werden.</span></div>${panel("Wachenverzeichnis",`<div class="table-wrap"><table class="data-table"><thead><tr><th>Wache</th><th>Kommune</th><th>Adresse</th><th>Fahrzeuge</th><th>Weitere Mittel</th></tr></thead><tbody>${rows}</tbody></table></div>`)}<p class="storage-note">Hinweise zu besonderen Alarmierungs- und Standortbeziehungen werden in den Stammdaten geführt.</p></section>`;
+  return `<section class="management-layout"><div class="section-toolbar"><div><h2>Standorte im Landkreis Ammerland</h2><p>${masterData.stations.length} Ortsfeuerwehren in sechs Kommunen · feste Stammdaten</p></div></div>
+  <div class="station-overview-strip"><div><strong>${masterData.stations.length}</strong><span>Wachen / Standorte</span></div><div><strong>${totalVehicles}</strong><span>Fahrzeuge</span></div><div><strong>${totalOther}</strong><span>Weitere Einsatzmittel</span></div></div>
+  <div class="module-notice"><span class="notice-mark">i</span><span>Die Wachen und ihre Zuordnungen sind feste Stammdaten. Die Gruppen lassen sich aufklappen. Nicht bestätigte Adressen oder Funkrufnamen werden ausdrücklich als offen angezeigt.</span></div>
+  <div class="municipality-list">${groups}</div><p class="storage-note">Fahrzeug- und Einsatzmittelzahlen beziehen sich auf die in ILS Ammerland hinterlegten Datensätze.</p></section>`;
 }
 function renderModule(view) {
   const [title,description]=descriptions[view];
