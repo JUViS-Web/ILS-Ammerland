@@ -39,7 +39,7 @@ const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<"
 let masterData = null;
 let simulationStatuses = {};
 let currentView = "workspace";
-let vehicleFilters = { search: "", municipality: "Alle", station: "Alle" };
+let vehicleFilters = { search: "", municipality: "Alle", station: "Alle" };\nlet stationMap = null;\nlet stationMapMarkers = [];\nconst GEO_CACHE_KEY = "ils-ammerland-geocode-cache-v1";
 
 try {
   const saved = JSON.parse(localStorage.getItem(STATUS_KEY) || "{}");
@@ -134,6 +134,84 @@ function renderStations() {
   <div class="module-notice"><span class="notice-mark">i</span><span>Die Wachen und ihre Zuordnungen sind feste Stammdaten. Die Gruppen lassen sich aufklappen. Nicht bestätigte Adressen oder Funkrufnamen werden ausdrücklich als offen angezeigt.</span></div>
   <div class="municipality-list">${groups}</div><p class="storage-note">Fahrzeug- und Einsatzmittelzahlen beziehen sich auf die in ILS Ammerland hinterlegten Datensätze.</p></section>`;
 }
+function renderMap() {
+  const withAddress=masterData.stations.filter(s=>s.address);
+  const withoutAddress=masterData.stations.length-withAddress.length;
+  const municipalities=masterData.municipalities||[...new Set(masterData.stations.map(s=>s.municipality))];
+  return `<section class="management-layout map-management">
+    <div class="section-toolbar"><div><h2>Wachenstandorte im Landkreis Ammerland</h2><p>${masterData.stations.length} Wachen · ${withAddress.length} mit hinterlegter Adresse · ${withoutAddress} Adressen noch offen</p></div></div>
+    <div class="map-filterbar"><label>Kommune<select id="map-municipality"><option value="Alle">Alle Kommunen</option>${municipalities.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join("")}</select></label><span id="map-progress" role="status">Karte wird vorbereitet …</span></div>
+    <div id="station-map" class="station-map" role="application" aria-label="Karte der Feuerwehrstandorte im Landkreis Ammerland"></div>
+    <div class="map-legend"><span><i class="map-legend-dot"></i> Feuerwehrstandort</span><span>OpenStreetMap · Kartendaten © OpenStreetMap-Mitwirkende</span></div>
+    <div class="module-notice"><span class="notice-mark">i</span><span>Es werden nur Standorte mit hinterlegter Adresse kartiert. Fehlende Adressen werden nicht geschätzt. Die Koordinaten werden beim ersten Aufruf über den Geodienst ermittelt und lokal zwischengespeichert.</span></div>
+    <div class="map-unlocated"><strong>${withoutAddress} Standorte noch ohne Kartenposition</strong><p>Für diese Wachen ist in den Stammdaten noch keine bestätigte Adresse hinterlegt. Sie erscheinen deshalb vorerst nicht als Kartenmarker.</p><div class="map-unlocated-list">${masterData.stations.filter(s=>!s.address).map(s=>`<span>${esc(s.name)}</span>`).join("")}</div></div>
+  </section>`;
+}
+async function initializeStationMap() {
+  const element=document.querySelector("#station-map");
+  if(!element) return;
+  const progress=document.querySelector("#map-progress");
+  if(typeof L==="undefined"){
+    progress.textContent="Kartenbibliothek konnte nicht geladen werden. Bitte Internetverbindung prüfen.";
+    return;
+  }
+  if(stationMap){stationMap.remove();stationMap=null;}
+  stationMap=L.map(element,{scrollWheelZoom:true}).setView([53.25,8.0],10);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    maxZoom:19,
+    attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>'
+  }).addTo(stationMap);
+  stationMapMarkers=[];
+  let cache={};
+  try{cache=JSON.parse(localStorage.getItem(GEO_CACHE_KEY)||"{}");}catch{}
+  const stations=masterData.stations.filter(s=>s.address);
+  let located=0;
+  for(let i=0;i<stations.length;i++){
+    const station=stations[i];
+    let point=cache[station.id];
+    if(!point){
+      try{
+        const query=encodeURIComponent(`${station.address}, Landkreis Ammerland, Niedersachsen, Deutschland`);
+        const response=await fetch(`https://photon.komoot.io/api/?q=${query}&limit=1&lat=53.25&lon=8.0`);
+        if(!response.ok) throw new Error("Geocoding nicht verfügbar");
+        const result=await response.json();
+        const feature=result.features?.[0];
+        if(feature){
+          point={lat:feature.geometry.coordinates[1],lon:feature.geometry.coordinates[0]};
+          cache[station.id]=point;
+          localStorage.setItem(GEO_CACHE_KEY,JSON.stringify(cache));
+        }
+      }catch(error){/* Einzelne Standorte können später erneut geladen werden. */}
+    }
+    if(point&&Number.isFinite(point.lat)&&Number.isFinite(point.lon)){
+      const vehicles=masterData.vehicles.filter(v=>v.stationId===station.id);
+      const vehicleCount=vehicles.filter(v=>v.assetType==="vehicle").length;
+      const marker=L.marker([point.lat,point.lon]).bindPopup(
+        `<div class="map-popup"><strong>${esc(station.name)}</strong><span>${esc(station.municipality)}</span><p>${esc(station.address)}</p><b>${vehicleCount} Fahrzeuge · ${vehicles.length-vehicleCount} weitere Mittel</b></div>`
+      ).addTo(stationMap);
+      stationMapMarkers.push({marker,municipality:station.municipality,station});
+      located++;
+    }
+    progress.textContent=`Standorte werden geladen: ${i+1} von ${stations.length} geprüft · ${located} auf der Karte`;
+  }
+  const bounds=stationMapMarkers.map(item=>item.marker.getLatLng());
+  if(bounds.length>1) stationMap.fitBounds(L.latLngBounds(bounds).pad(0.12));
+  else if(bounds.length===1) stationMap.setView(bounds[0],13);
+  progress.textContent=`${located} von ${stations.length} adressierten Standorten kartiert`;
+  document.querySelector("#map-municipality")?.addEventListener("change",event=>{
+    const value=event.target.value;
+    const visible=[];
+    stationMapMarkers.forEach(item=>{
+      const show=value==="Alle"||item.municipality===value;
+      if(show){if(!stationMap.hasLayer(item.marker)) item.marker.addTo(stationMap);visible.push(item.marker.getLatLng());}
+      else if(stationMap.hasLayer(item.marker)) stationMap.removeLayer(item.marker);
+    });
+    if(visible.length>1) stationMap.fitBounds(L.latLngBounds(visible).pad(0.15));
+    else if(visible.length===1) stationMap.setView(visible[0],13);
+    else stationMap.setView([53.25,8.0],10);
+  });
+  setTimeout(()=>stationMap?.invalidateSize(),100);
+}
 function renderModule(view) {
   const [title,description]=descriptions[view];
   return `<section class="module-layout">${panel(title,`<div class="module-intro"><div class="module-icon">${view.slice(0,2).toUpperCase()}</div><div><h3>${title}</h3><p>${description}</p></div></div><div class="module-notice"><span class="notice-mark">i</span><span>Dieses Modul befindet sich im Aufbau. Funktionen werden schrittweise ergänzt.</span></div>`)}</section>`;
@@ -141,8 +219,8 @@ function renderModule(view) {
 function showView(view) {
   currentView=views[view]?view:"workspace";
   const config=views[currentView];
-  main.innerHTML=`<section class="view-heading"><div><p class="eyebrow">${config.eyebrow}</p><h1>${config.title}</h1></div><div class="shift-chip"><span class="status-dot"></span> SIMULATION · BEREIT</div></section>${currentView==="workspace"?renderWorkspace():currentView==="vehicles"?renderVehicles():currentView==="stations"?renderStations():renderModule(currentView)}`;
-  navButtons.forEach(button=>{const active=button.dataset.view===currentView;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");});
+  main.innerHTML=`<section class="view-heading"><div><p class="eyebrow">${config.eyebrow}</p><h1>${config.title}</h1></div><div class="shift-chip"><span class="status-dot"></span> SIMULATION · BEREIT</div></section>${currentView==="workspace"?renderWorkspace():currentView==="vehicles"?renderVehicles():currentView==="stations"?renderStations():currentView==="map"?renderMap():renderModule(currentView)}`;
+  if(currentView==="map") initializeStationMap();\n  navButtons.forEach(button=>{const active=button.dataset.view===currentView;button.classList.toggle("active",active);if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");});
 }
 main.addEventListener("change",event=>{
   const target=event.target;
